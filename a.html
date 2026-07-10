@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <div id="typing"></div>
+
+<!-- Hidden original content -->
+<div id="source" style="display:none;">
+    I am Onongaya Marcellinus Chinaecherem by name a full stack developer experienced website/web application developer. I studied all on HTML, CSS, BOOTSTRAP and a backend development using PHP. <br><br>
+
+    I also emphasized creating powerful and fantastic web applications and full mastery of every project.
+    <br><br>
+
+    <b>MY MISSION</b><br>
+    I always inspire into working with companies in building strong and professional websites and am ready to work based on clients' satisfaction. I always lead to improve my development performance and am also ready to teach junior developers in a matter of time.
+    <br><br>
+
+    <b>IN LESS TIME I SHALL BE KNOWN AS ONE OF THE LEGENDARY DEVELOPERS EVER.</b>
+</div>
+<style>
+    #typing {
+    font-size: clamp(15px, 2vw, 18px);
+    line-height: 1.8;
+    color: #fff;
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Blinking cursor */
+.cursor {
+    display: inline-block;
+    width: 2px;
+    background: #fff;
+    margin-left: 2px;
+    animation: blink .8s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+</style> 
+<script>
+    const source = document.getElementById("source").innerHTML;
+const target = document.getElementById("typing");
+
+let i = 0;
+let current = "";
+
+function typeWriter() {
+
+    if (i < source.length) {
+
+        // Keep HTML tags intact
+        if (source[i] === "<") {
+            let end = source.indexOf(">", i);
+            current += source.substring(i, end + 1);
+            i = end + 1;
+        } else {
+            current += source[i];
+            i++;
+        }
+
+        target.innerHTML = current + '<span class="cursor"></span>';
+
+        setTimeout(typeWriter, 30); // Typing speed
+    } else {
+        // Finished typing - remove cursor
+        target.innerHTML = current;
+    }
+
+}
+
+typeWriter();
+</script>
+</body>
+</html>
